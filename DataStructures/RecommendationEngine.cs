@@ -5,6 +5,7 @@ using MunicipalServicesApp.Models;
 
 namespace MunicipalServicesApp.DataStructures
 {
+
     public class RecommendationEngine
     {
         private Dictionary<string, int> categorySearchCount = new Dictionary<string, int>();

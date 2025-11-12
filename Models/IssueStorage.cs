@@ -8,6 +8,7 @@ namespace MunicipalServicesApp.Models
     public static class IssueStorage
     {
         // Path to the XML file where issues are saved
+
         private static readonly string DataFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "reports.xml");
 
         // Folder where media attachments (photos, videos) are stored
@@ -39,9 +40,8 @@ namespace MunicipalServicesApp.Models
             return list;
         }
 
-        /// <summary>
         /// Saves all issues from a linked list to the XML file.
-        /// </summary>
+
         /// <param name="issues">The linked list of issues to save.</param>
         public static void Save(IssueLinkedList issues)
         {
@@ -57,9 +57,9 @@ namespace MunicipalServicesApp.Models
             }
         }
 
-        /// <summary>
+
         /// Copies a media file to the application's media folder and renames it uniquely.
-        /// </summary>
+
         /// <param name="sourcePath">The path of the file to copy.</param>
         /// <returns>The destination path of the copied file.</returns>
         public static string CopyMediaFile(string sourcePath)

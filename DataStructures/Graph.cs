@@ -21,6 +21,7 @@ namespace MunicipalServicesApp.DataStructures
             adjacencyList[vertex2].Add(vertex1);
         }
 
+
         public List<string> GetNeighbors(string vertex)
         {
             if (adjacencyList.ContainsKey(vertex))

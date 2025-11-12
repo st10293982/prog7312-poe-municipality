@@ -2,10 +2,8 @@
 
 namespace MunicipalServicesApp.Models
 {
-    /// <summary>
     /// Represents a municipal announcement
     /// Used in Queue data structure for FIFO processing
-    /// </summary>
     public class Announcement
     {
         public string Id { get; set; }

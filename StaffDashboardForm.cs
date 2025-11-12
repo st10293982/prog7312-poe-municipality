@@ -1,5 +1,7 @@
 ﻿// ============================================================
+
 // StaffDashboardForm.cs - Staff Dashboard for Processing Issues
+
 // ============================================================
 using System;
 using System.Collections.Generic;
@@ -20,10 +22,11 @@ namespace MunicipalServicesApp.Forms
 
         // Color scheme
         private static readonly Color PrimaryBlue = Color.FromArgb(21, 101, 192);
-        private static readonly Color SuccessGreen = Color.FromArgb(76, 175, 80);
-        private static readonly Color WarningOrange = Color.FromArgb(255, 152, 0);
-        private static readonly Color ErrorRed = Color.FromArgb(244, 67, 54);
-        private static readonly Color LightGray = Color.FromArgb(245, 245, 245);
+
+        private void MainForm_Load1(object sender, EventArgs e)
+        {
+            ThemeManager.ApplyTheme(this);
+        }
 
         public StaffDashboardForm()
         {
@@ -60,7 +63,7 @@ namespace MunicipalServicesApp.Forms
             var result = MessageBox.Show(
                 $"Are you sure you want to delete ALL {issueCount} issue(s)?\n\n" +
                 "⚠️ This action CANNOT be undone!\n\n" +
-                "All reported issues will be permanently removed from the system.",
+                "",
                 "Confirm Clear All Issues",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning,
@@ -70,7 +73,7 @@ namespace MunicipalServicesApp.Forms
             {
                 // Double confirmation for safety
                 var confirmAgain = MessageBox.Show(
-                    "This is your last chance!\n\n" +
+                    "\n!!!\n" +
                     $"Permanently delete {issueCount} issue(s)?",
                     "Final Confirmation",
                     MessageBoxButtons.YesNo,
@@ -320,13 +323,13 @@ namespace MunicipalServicesApp.Forms
                 {
                     using (var writer = new System.IO.StreamWriter(sfd.FileName))
                     {
-                        writer.WriteLine("ID,Date,Category,Location,Status,Priority,Description");
+                        writer.WriteLine("ID,Category,D-O-B,Location,Priority,Status,Description");
 
                         foreach (var issue in issueList.GetAll())
                         {
-                            writer.WriteLine($"\"{issue.Id}\",\"{issue.DateReported:yyyy-MM-dd}\"," +
-                                $"\"{issue.Category}\",\"{issue.FullLocation}\"," +
-                                $"\"{GetIssueStatus(issue.Id)}\",\"{CalculatePriority(issue)}\"," +
+                            writer.WriteLine($"\"{issue.Id}\",\"{issue.Category}\"," +
+                                $"\"{issue.DateReported:yyyy-MM-dd}\",\"{issue.FullLocation}\"," +
+                                $"\"{CalculatePriority(issue)}\",\"{GetIssueStatus(issue.Id)}\"," +
                                 $"\"{issue.Description?.Replace("\"", "\"\"")}\"");
                         }
                     }
@@ -402,6 +405,21 @@ namespace MunicipalServicesApp.Forms
         }
 
         private void StaffDashboardForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lvIssues_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void headerPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
         {
 
         }

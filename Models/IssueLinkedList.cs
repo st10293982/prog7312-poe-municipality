@@ -3,15 +3,17 @@ using System.Collections.Generic;
 
 namespace MunicipalServicesApp.Models
 {
+
     // Represents a simple linked list to manage Issue objects
+    
     public class IssueLinkedList
     {
         // Reference to the first node in the list
         private IssueNode head;
 
-        /// <summary>
+
         /// Adds a new Issue to the end of the linked list.
-        /// </summary>
+
         /// <param name="issue">The Issue object to add.</param>
         public void Add(Issue issue)
         {
@@ -31,9 +33,9 @@ namespace MunicipalServicesApp.Models
             }
         }
 
-        /// <summary>
+
         /// Finds an Issue by its unique identifier.
-        /// </summary>
+
         /// <param name="id">The Guid of the Issue to find.</param>
         /// <returns>The Issue if found; otherwise, null.</returns>
         public Issue Find(Guid id)
@@ -48,9 +50,9 @@ namespace MunicipalServicesApp.Models
             return null; // Not found
         }
 
-        /// <summary>
+
         /// Removes an Issue from the list by its unique identifier.
-        /// </summary>
+
         /// <param name="id">The Guid of the Issue to remove.</param>
         /// <returns>True if removed; false if not found.</returns>
         public bool Remove(Guid id)
@@ -75,9 +77,9 @@ namespace MunicipalServicesApp.Models
             return false; // Issue not found
         }
 
-        /// <summary>
+
         /// Converts the linked list into an array of Issue objects.
-        /// </summary>
+
         /// <returns>An array containing all Issue objects in the list.</returns>
         public Issue[] ToArray()
         {
@@ -121,10 +123,10 @@ namespace MunicipalServicesApp.Models
         // NEW METHOD ADDED FOR PART 3 INTEGRATION
         // ============================================================
 
-        /// <summary>
+
         /// Gets all issues as an enumerable collection.
         /// Added for Part 3 Service Request Status integration.
-        /// </summary>
+
         /// <returns>IEnumerable of all Issue objects in the list.</returns>
         public IEnumerable<Issue> GetAll()
         {

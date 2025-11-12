@@ -2,6 +2,7 @@
 
 namespace MunicipalServicesApp.DataStructures
 {
+
     public class CustomSortedDictionary<TKey, TValue> where TKey : System.IComparable
     {
         private SortedDictionary<TKey, TValue> _dict = new SortedDictionary<TKey, TValue>();

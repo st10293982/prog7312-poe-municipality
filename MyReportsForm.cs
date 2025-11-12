@@ -379,6 +379,7 @@ namespace MunicipalServicesApp
             this.Name = "MyReportsForm";
             this.Load += new System.EventHandler(this.MyReportsForm_Load);
             this.ResumeLayout(false);
+
         }
 
         private void MyReportsForm_Load(object sender, EventArgs e)

@@ -1,7 +1,11 @@
 ﻿// ============================================================
+
 // ServiceRequestStatusForm.Designer.cs - MODERN UI REDESIGN
 // Matching Events & Announcements visual style - FIXED VERSION
+
 // ============================================================
+using MunicipalServicesApp.Services;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -26,6 +30,11 @@ namespace MunicipalServicesApp.Forms
         private Label lblSearchTitle;
         private Label lblResultCount;
 
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            ThemeManager.ApplyTheme(this);
+        }
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -42,7 +51,7 @@ namespace MunicipalServicesApp.Forms
 
             this.ClientSize = new Size(1400, 850);
             this.Name = "ServiceRequestStatusForm";
-            this.Text = "Service Request Status";
+            this.Text = "Service Status Update";
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = ServiceRequestColors.WhiteSmoke;
             this.Font = new Font("Segoe UI", 9.75F);
@@ -78,7 +87,7 @@ namespace MunicipalServicesApp.Forms
             };
 
             // Header title - centered
-            this.lblHeaderTitle.Text = "SERVICE REQUEST STATUS TRACKER";
+            this.lblHeaderTitle.Text = "SERVICE STATUS UPDATE";
             this.lblHeaderTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             this.lblHeaderTitle.ForeColor = Color.White;
             this.lblHeaderTitle.BackColor = Color.Transparent;
@@ -273,6 +282,7 @@ namespace MunicipalServicesApp.Forms
             this.Controls.Add(this.dgvRequests);
         }
     }
+
 
     // Static color class to avoid duplication
     internal static class ServiceRequestColors

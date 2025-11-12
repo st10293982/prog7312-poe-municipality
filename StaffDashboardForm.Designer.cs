@@ -1,7 +1,12 @@
 ﻿// ============================================================
+
 // StaffDashboardForm.Designer.cs - Designer File
 // With consistent color scheme matching other forms
+
 // ============================================================
+
+using MunicipalServicesApp.Services;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -54,6 +59,11 @@ namespace MunicipalServicesApp.Forms
         private System.Windows.Forms.RichTextBox rtbDetails;
         private System.Windows.Forms.Label lblDetailsTitle;
         private System.Windows.Forms.Button btnBackToMenu;
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            ThemeManager.ApplyTheme(this);
+        }
 
         protected override void Dispose(bool disposing)
         {
@@ -122,7 +132,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // headerPanel
             // 
-            this.headerPanel.BackColor = StaffDashboardColors.PrimaryBlue;
+            this.headerPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.headerPanel.Controls.Add(this.lblSubtitle);
             this.headerPanel.Controls.Add(this.lblTitle);
             this.headerPanel.Dock = System.Windows.Forms.DockStyle.Top;
@@ -130,17 +140,18 @@ namespace MunicipalServicesApp.Forms
             this.headerPanel.Name = "headerPanel";
             this.headerPanel.Size = new System.Drawing.Size(1200, 80);
             this.headerPanel.TabIndex = 0;
+            this.headerPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.headerPanel_Paint);
             // 
             // lblSubtitle
             // 
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubtitle.ForeColor = StaffDashboardColors.LightText;
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
             this.lblSubtitle.Location = new System.Drawing.Point(20, 47);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(278, 19);
+            this.lblSubtitle.Size = new System.Drawing.Size(347, 23);
             this.lblSubtitle.TabIndex = 1;
-            this.lblSubtitle.Text = "Process and manage citizen service requests";
+            this.lblSubtitle.Text = "The management of city services";
             // 
             // lblTitle
             // 
@@ -149,9 +160,10 @@ namespace MunicipalServicesApp.Forms
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(20, 15);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(238, 32);
+            this.lblTitle.Size = new System.Drawing.Size(297, 41);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "🏢 Staff Dashboard";
+            this.lblTitle.Text = "🏢 Staff Service Management";
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // statsPanel
             // 
@@ -168,7 +180,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // statCard4
             // 
-            this.statCard4.BackColor = StaffDashboardColors.CardBackground;
+            this.statCard4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(250)))), ((int)(((byte)(250)))));
             this.statCard4.Controls.Add(this.lblCompletedCount);
             this.statCard4.Controls.Add(this.lblCompletedLabel);
             this.statCard4.Controls.Add(this.colorBar4);
@@ -181,10 +193,10 @@ namespace MunicipalServicesApp.Forms
             // 
             this.lblCompletedCount.AutoSize = true;
             this.lblCompletedCount.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblCompletedCount.ForeColor = StaffDashboardColors.SuccessGreen;
+            this.lblCompletedCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
             this.lblCompletedCount.Location = new System.Drawing.Point(15, 28);
             this.lblCompletedCount.Name = "lblCompletedCount";
-            this.lblCompletedCount.Size = new System.Drawing.Size(28, 32);
+            this.lblCompletedCount.Size = new System.Drawing.Size(35, 41);
             this.lblCompletedCount.TabIndex = 2;
             this.lblCompletedCount.Text = "0";
             // 
@@ -195,13 +207,13 @@ namespace MunicipalServicesApp.Forms
             this.lblCompletedLabel.ForeColor = System.Drawing.Color.Gray;
             this.lblCompletedLabel.Location = new System.Drawing.Point(15, 10);
             this.lblCompletedLabel.Name = "lblCompletedLabel";
-            this.lblCompletedLabel.Size = new System.Drawing.Size(66, 15);
+            this.lblCompletedLabel.Size = new System.Drawing.Size(83, 20);
             this.lblCompletedLabel.TabIndex = 1;
             this.lblCompletedLabel.Text = "Completed";
             // 
             // colorBar4
             // 
-            this.colorBar4.BackColor = StaffDashboardColors.SuccessGreen;
+            this.colorBar4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
             this.colorBar4.Location = new System.Drawing.Point(0, 0);
             this.colorBar4.Name = "colorBar4";
             this.colorBar4.Size = new System.Drawing.Size(5, 60);
@@ -209,7 +221,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // statCard3
             // 
-            this.statCard3.BackColor = StaffDashboardColors.CardBackground;
+            this.statCard3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(250)))), ((int)(((byte)(250)))));
             this.statCard3.Controls.Add(this.lblInProgressCount);
             this.statCard3.Controls.Add(this.lblInProgressLabel);
             this.statCard3.Controls.Add(this.colorBar3);
@@ -222,10 +234,10 @@ namespace MunicipalServicesApp.Forms
             // 
             this.lblInProgressCount.AutoSize = true;
             this.lblInProgressCount.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblInProgressCount.ForeColor = StaffDashboardColors.PrimaryBlue;
+            this.lblInProgressCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.lblInProgressCount.Location = new System.Drawing.Point(15, 28);
             this.lblInProgressCount.Name = "lblInProgressCount";
-            this.lblInProgressCount.Size = new System.Drawing.Size(28, 32);
+            this.lblInProgressCount.Size = new System.Drawing.Size(35, 41);
             this.lblInProgressCount.TabIndex = 2;
             this.lblInProgressCount.Text = "0";
             // 
@@ -236,13 +248,13 @@ namespace MunicipalServicesApp.Forms
             this.lblInProgressLabel.ForeColor = System.Drawing.Color.Gray;
             this.lblInProgressLabel.Location = new System.Drawing.Point(15, 10);
             this.lblInProgressLabel.Name = "lblInProgressLabel";
-            this.lblInProgressLabel.Size = new System.Drawing.Size(65, 15);
+            this.lblInProgressLabel.Size = new System.Drawing.Size(81, 20);
             this.lblInProgressLabel.TabIndex = 1;
             this.lblInProgressLabel.Text = "In Progress";
             // 
             // colorBar3
             // 
-            this.colorBar3.BackColor = StaffDashboardColors.PrimaryBlue;
+            this.colorBar3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.colorBar3.Location = new System.Drawing.Point(0, 0);
             this.colorBar3.Name = "colorBar3";
             this.colorBar3.Size = new System.Drawing.Size(5, 60);
@@ -250,7 +262,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // statCard2
             // 
-            this.statCard2.BackColor = StaffDashboardColors.CardBackground;
+            this.statCard2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(250)))), ((int)(((byte)(250)))));
             this.statCard2.Controls.Add(this.lblPendingCount);
             this.statCard2.Controls.Add(this.lblPendingLabel);
             this.statCard2.Controls.Add(this.colorBar2);
@@ -263,10 +275,10 @@ namespace MunicipalServicesApp.Forms
             // 
             this.lblPendingCount.AutoSize = true;
             this.lblPendingCount.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblPendingCount.ForeColor = StaffDashboardColors.WarningOrange;
+            this.lblPendingCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
             this.lblPendingCount.Location = new System.Drawing.Point(15, 28);
             this.lblPendingCount.Name = "lblPendingCount";
-            this.lblPendingCount.Size = new System.Drawing.Size(28, 32);
+            this.lblPendingCount.Size = new System.Drawing.Size(35, 41);
             this.lblPendingCount.TabIndex = 2;
             this.lblPendingCount.Text = "0";
             // 
@@ -277,13 +289,13 @@ namespace MunicipalServicesApp.Forms
             this.lblPendingLabel.ForeColor = System.Drawing.Color.Gray;
             this.lblPendingLabel.Location = new System.Drawing.Point(15, 10);
             this.lblPendingLabel.Name = "lblPendingLabel";
-            this.lblPendingLabel.Size = new System.Drawing.Size(51, 15);
+            this.lblPendingLabel.Size = new System.Drawing.Size(62, 20);
             this.lblPendingLabel.TabIndex = 1;
             this.lblPendingLabel.Text = "Pending";
             // 
             // colorBar2
             // 
-            this.colorBar2.BackColor = StaffDashboardColors.WarningOrange;
+            this.colorBar2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
             this.colorBar2.Location = new System.Drawing.Point(0, 0);
             this.colorBar2.Name = "colorBar2";
             this.colorBar2.Size = new System.Drawing.Size(5, 60);
@@ -291,7 +303,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // statCard1
             // 
-            this.statCard1.BackColor = StaffDashboardColors.CardBackground;
+            this.statCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(250)))), ((int)(((byte)(250)))));
             this.statCard1.Controls.Add(this.lblTotalCount);
             this.statCard1.Controls.Add(this.lblTotalLabel);
             this.statCard1.Controls.Add(this.colorBar1);
@@ -304,10 +316,10 @@ namespace MunicipalServicesApp.Forms
             // 
             this.lblTotalCount.AutoSize = true;
             this.lblTotalCount.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblTotalCount.ForeColor = StaffDashboardColors.ErrorRed;
+            this.lblTotalCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(67)))), ((int)(((byte)(54)))));
             this.lblTotalCount.Location = new System.Drawing.Point(15, 28);
             this.lblTotalCount.Name = "lblTotalCount";
-            this.lblTotalCount.Size = new System.Drawing.Size(28, 32);
+            this.lblTotalCount.Size = new System.Drawing.Size(35, 41);
             this.lblTotalCount.TabIndex = 2;
             this.lblTotalCount.Text = "0";
             // 
@@ -318,13 +330,13 @@ namespace MunicipalServicesApp.Forms
             this.lblTotalLabel.ForeColor = System.Drawing.Color.Gray;
             this.lblTotalLabel.Location = new System.Drawing.Point(15, 10);
             this.lblTotalLabel.Name = "lblTotalLabel";
-            this.lblTotalLabel.Size = new System.Drawing.Size(67, 15);
+            this.lblTotalLabel.Size = new System.Drawing.Size(84, 20);
             this.lblTotalLabel.TabIndex = 1;
             this.lblTotalLabel.Text = "Total Issues";
             // 
             // colorBar1
             // 
-            this.colorBar1.BackColor = StaffDashboardColors.ErrorRed;
+            this.colorBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(67)))), ((int)(((byte)(54)))));
             this.colorBar1.Location = new System.Drawing.Point(0, 0);
             this.colorBar1.Name = "colorBar1";
             this.colorBar1.Size = new System.Drawing.Size(5, 60);
@@ -348,7 +360,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // btnClearAll
             // 
-            this.btnClearAll.BackColor = StaffDashboardColors.ErrorRed;
+            this.btnClearAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(67)))), ((int)(((byte)(54)))));
             this.btnClearAll.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnClearAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClearAll.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -362,7 +374,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // btnExport
             // 
-            this.btnExport.BackColor = StaffDashboardColors.SuccessGreen;
+            this.btnExport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
             this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExport.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -376,7 +388,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // btnRefresh
             // 
-            this.btnRefresh.BackColor = StaffDashboardColors.PrimaryBlue;
+            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -395,7 +407,7 @@ namespace MunicipalServicesApp.Forms
             this.cmbCategoryFilter.FormattingEnabled = true;
             this.cmbCategoryFilter.Location = new System.Drawing.Point(400, 17);
             this.cmbCategoryFilter.Name = "cmbCategoryFilter";
-            this.cmbCategoryFilter.Size = new System.Drawing.Size(180, 25);
+            this.cmbCategoryFilter.Size = new System.Drawing.Size(180, 31);
             this.cmbCategoryFilter.TabIndex = 3;
             // 
             // lblFilterCategory
@@ -404,7 +416,7 @@ namespace MunicipalServicesApp.Forms
             this.lblFilterCategory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblFilterCategory.Location = new System.Drawing.Point(310, 20);
             this.lblFilterCategory.Name = "lblFilterCategory";
-            this.lblFilterCategory.Size = new System.Drawing.Size(76, 19);
+            this.lblFilterCategory.Size = new System.Drawing.Size(89, 23);
             this.lblFilterCategory.TabIndex = 2;
             this.lblFilterCategory.Text = "Category:";
             // 
@@ -420,7 +432,7 @@ namespace MunicipalServicesApp.Forms
             "Completed"});
             this.cmbStatusFilter.Location = new System.Drawing.Point(130, 17);
             this.cmbStatusFilter.Name = "cmbStatusFilter";
-            this.cmbStatusFilter.Size = new System.Drawing.Size(150, 25);
+            this.cmbStatusFilter.Size = new System.Drawing.Size(150, 31);
             this.cmbStatusFilter.TabIndex = 1;
             // 
             // lblFilterStatus
@@ -429,7 +441,7 @@ namespace MunicipalServicesApp.Forms
             this.lblFilterStatus.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblFilterStatus.Location = new System.Drawing.Point(15, 20);
             this.lblFilterStatus.Name = "lblFilterStatus";
-            this.lblFilterStatus.Size = new System.Drawing.Size(112, 19);
+            this.lblFilterStatus.Size = new System.Drawing.Size(137, 23);
             this.lblFilterStatus.TabIndex = 0;
             this.lblFilterStatus.Text = "Filter by Status:";
             // 
@@ -453,6 +465,7 @@ namespace MunicipalServicesApp.Forms
             this.lvIssues.TabIndex = 3;
             this.lvIssues.UseCompatibleStateImageBehavior = false;
             this.lvIssues.View = System.Windows.Forms.View.Details;
+            this.lvIssues.SelectedIndexChanged += new System.EventHandler(this.lvIssues_SelectedIndexChanged_1);
             // 
             // colId
             // 
@@ -501,7 +514,7 @@ namespace MunicipalServicesApp.Forms
             // 
             // btnUpdateStatus
             // 
-            this.btnUpdateStatus.BackColor = StaffDashboardColors.SuccessGreen;
+            this.btnUpdateStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
             this.btnUpdateStatus.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnUpdateStatus.Enabled = false;
             this.btnUpdateStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -525,7 +538,7 @@ namespace MunicipalServicesApp.Forms
             "Completed"});
             this.cmbNewStatus.Location = new System.Drawing.Point(15, 320);
             this.cmbNewStatus.Name = "cmbNewStatus";
-            this.cmbNewStatus.Size = new System.Drawing.Size(200, 25);
+            this.cmbNewStatus.Size = new System.Drawing.Size(200, 31);
             this.cmbNewStatus.TabIndex = 3;
             // 
             // lblUpdateStatus
@@ -534,7 +547,7 @@ namespace MunicipalServicesApp.Forms
             this.lblUpdateStatus.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblUpdateStatus.Location = new System.Drawing.Point(15, 295);
             this.lblUpdateStatus.Name = "lblUpdateStatus";
-            this.lblUpdateStatus.Size = new System.Drawing.Size(106, 19);
+            this.lblUpdateStatus.Size = new System.Drawing.Size(129, 23);
             this.lblUpdateStatus.TabIndex = 2;
             this.lblUpdateStatus.Text = "Update Status:";
             // 
@@ -543,7 +556,7 @@ namespace MunicipalServicesApp.Forms
             this.rtbDetails.BackColor = System.Drawing.Color.White;
             this.rtbDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.rtbDetails.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.rtbDetails.Location = new System.Drawing.Point(15, 50);
+            this.rtbDetails.Location = new System.Drawing.Point(15, 46);
             this.rtbDetails.Name = "rtbDetails";
             this.rtbDetails.ReadOnly = true;
             this.rtbDetails.Size = new System.Drawing.Size(405, 230);
@@ -554,10 +567,10 @@ namespace MunicipalServicesApp.Forms
             // 
             this.lblDetailsTitle.AutoSize = true;
             this.lblDetailsTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblDetailsTitle.ForeColor = StaffDashboardColors.PrimaryBlue;
+            this.lblDetailsTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
             this.lblDetailsTitle.Location = new System.Drawing.Point(15, 15);
             this.lblDetailsTitle.Name = "lblDetailsTitle";
-            this.lblDetailsTitle.Size = new System.Drawing.Size(132, 21);
+            this.lblDetailsTitle.Size = new System.Drawing.Size(165, 28);
             this.lblDetailsTitle.TabIndex = 0;
             this.lblDetailsTitle.Text = "📋 Issue Details";
             // 
@@ -577,9 +590,9 @@ namespace MunicipalServicesApp.Forms
             // 
             // StaffDashboardForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = StaffDashboardColors.Background;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.ClientSize = new System.Drawing.Size(1200, 720);
             this.Controls.Add(this.btnBackToMenu);
             this.Controls.Add(this.detailsPanel);

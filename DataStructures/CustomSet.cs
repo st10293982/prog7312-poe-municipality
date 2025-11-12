@@ -2,6 +2,7 @@
 
 namespace MunicipalServicesApp.DataStructures
 {
+
     public class CustomSet<T>
     {
         private HashSet<T> _set = new HashSet<T>();

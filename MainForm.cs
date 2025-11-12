@@ -1,6 +1,10 @@
 ﻿// ========================================
+
 // FILE 1: MainForm.cs
+
 // ========================================
+
+using MunicipalServicesApp.Services;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -9,17 +13,16 @@ namespace MunicipalServicesApp
 {
     public partial class MainForm : Form
     {
-        // Simple color palette
-        private static readonly Color PrimaryNavy = Color.FromArgb(0, 30, 60);
-        private static readonly Color AccentGold = Color.FromArgb(255, 215, 0);
-        private static readonly Color LightText = Color.WhiteSmoke;
-        private static readonly Color ButtonBlue = Color.FromArgb(0, 50, 100);
-        private static readonly Color StaffPurple = Color.FromArgb(156, 39, 176);
+      
 
         // STAFF CREDENTIALS
-        private const string STAFF_USERNAME = "admin";
-        private const string STAFF_PASSWORD = "staff123";
-
+        private const string STAFF_USERNAME = "Login_Admin";
+        private const string STAFF_PASSWORD = "Password123";
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            ThemeManager.ApplyTheme(this);
+        }
+        private static readonly Color StaffPurple = Color.FromArgb(156, 39, 176);
         public MainForm()
         {
             InitializeComponent();
@@ -48,7 +51,7 @@ namespace MunicipalServicesApp
         {
             Form loginForm = new Form
             {
-                Text = "Staff Login",
+                Text = "Signin Staff",
                 Size = new Size(400, 250),
                 StartPosition = FormStartPosition.CenterParent,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
@@ -59,11 +62,10 @@ namespace MunicipalServicesApp
 
             Label lblTitle = new Label
             {
-                Text = "🔐 Staff Authentication",
+                Text = "🔐 Staff SignIn",
                 Location = new Point(20, 20),
                 Size = new Size(360, 30),
                 Font = new Font("Segoe UI", 14, FontStyle.Bold),
-                ForeColor = StaffPurple
             };
 
             Label lblUsername = new Label
@@ -99,7 +101,7 @@ namespace MunicipalServicesApp
 
             Button btnLogin = new Button
             {
-                Text = "Login",
+                Text = "Signin",
                 Location = new Point(140, 155),
                 Size = new Size(100, 35),
                 BackColor = Color.FromArgb(76, 175, 80),
@@ -191,6 +193,21 @@ namespace MunicipalServicesApp
         private void btnExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void pbLogo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MainForm_Load1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

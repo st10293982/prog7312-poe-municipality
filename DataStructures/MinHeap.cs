@@ -27,6 +27,7 @@ namespace MunicipalServicesApp.DataStructures
             }
         }
 
+
         public T ExtractMin()
         {
             if (heap.Count == 0)
@@ -61,7 +62,6 @@ namespace MunicipalServicesApp.DataStructures
                 Heapify(smallest);
             }
         }
-
         public T PeekMin()
         {
             if (heap.Count == 0)

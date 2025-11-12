@@ -17,6 +17,7 @@ namespace MunicipalServicesApp.DataStructures
                 Left = null;
                 Right = null;
             }
+
         }
 
         private Node root;

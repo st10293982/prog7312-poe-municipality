@@ -98,6 +98,7 @@
       <DependentUpon>ServiceRequestStatusForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Services\EngagementService.cs" />
+    <Compile Include="Services\ThemeManager.cs" />
     <Compile Include="StaffDashboardForm.cs">
       <SubType>Form</SubType>
     </Compile>

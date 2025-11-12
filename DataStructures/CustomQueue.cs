@@ -2,6 +2,7 @@
 
 namespace MunicipalServicesApp.DataStructures
 {
+
     public class CustomQueue<T>
     {
         private Queue<T> _queue = new Queue<T>();

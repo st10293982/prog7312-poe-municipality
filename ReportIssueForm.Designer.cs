@@ -24,17 +24,6 @@
 
         private void InitializeComponent()
         {
-            // --- Theme Colors and Fonts ---
-            var primaryBlue = System.Drawing.Color.FromArgb(0, 30, 60); // Deep Navy Blue
-            var accentGold = System.Drawing.Color.FromArgb(255, 215, 0); // Gold
-            var lightTextColor = System.Drawing.Color.White;
-            var controlBackColor = System.Drawing.Color.FromArgb(0, 50, 100); // Slightly Lighter Blue
-
-            var labelFont = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            var inputFont = new System.Drawing.Font("Segoe UI", 9.5F);
-            var buttonFont = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-
-            // --- Control Declarations ---
             this.lblLocation = new System.Windows.Forms.Label();
             this.lblCategory = new System.Windows.Forms.Label();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -46,130 +35,157 @@
             this.btnBack = new System.Windows.Forms.Button();
             this.lblStatus = new System.Windows.Forms.Label();
             this.SuspendLayout();
-
-            // --- Form Styling ---
-            this.Text = "Report an Issue";
-            this.Width = 550;
-            this.Height = 600;
-            this.BackColor = primaryBlue;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Name = "ReportIssueForm";
-
-            // --- lblLocation ---
-            this.lblLocation.Text = "Location:";
-            this.lblLocation.Top = 40;
-            this.lblLocation.Left = 30;
-            this.lblLocation.ForeColor = accentGold;
-            this.lblLocation.Font = labelFont;
+            // 
+            // lblLocation
+            // 
             this.lblLocation.AutoSize = true;
-
-            // --- txtLocation ---
-            this.txtLocation.Top = 40;
-            this.txtLocation.Left = 150;
-            this.txtLocation.Width = 350;
-            this.txtLocation.BackColor = controlBackColor;
-            this.txtLocation.ForeColor = lightTextColor;
-            this.txtLocation.Font = inputFont;
-            this.txtLocation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-
-            // --- lblCategory ---
-            this.lblCategory.Text = "Category:";
-            this.lblCategory.Top = 80;
-            this.lblCategory.Left = 30;
-            this.lblCategory.ForeColor = accentGold;
-            this.lblCategory.Font = labelFont;
+            this.lblLocation.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblLocation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
+            this.lblLocation.Location = new System.Drawing.Point(30, 40);
+            this.lblLocation.Name = "lblLocation";
+            this.lblLocation.Size = new System.Drawing.Size(83, 23);
+            this.lblLocation.TabIndex = 0;
+            this.lblLocation.Text = "Location:";
+            // 
+            // lblCategory
+            // 
             this.lblCategory.AutoSize = true;
-
-            // --- cmbCategory ---
-            this.cmbCategory.Top = 80;
-            this.cmbCategory.Left = 150;
-            this.cmbCategory.Width = 350;
-            this.cmbCategory.BackColor = controlBackColor;
-            this.cmbCategory.ForeColor = lightTextColor;
-            this.cmbCategory.Font = inputFont;
+            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
+            this.lblCategory.Location = new System.Drawing.Point(30, 80);
+            this.lblCategory.Name = "lblCategory";
+            this.lblCategory.Size = new System.Drawing.Size(89, 23);
+            this.lblCategory.TabIndex = 2;
+            this.lblCategory.Text = "Category:";
+            // 
+            // lblDescription
+            // 
+            this.lblDescription.AutoSize = true;
+            this.lblDescription.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
+            this.lblDescription.Location = new System.Drawing.Point(30, 120);
+            this.lblDescription.Name = "lblDescription";
+            this.lblDescription.Size = new System.Drawing.Size(107, 23);
+            this.lblDescription.TabIndex = 4;
+            this.lblDescription.Text = "Description:";
+            // 
+            // txtLocation
+            // 
+            this.txtLocation.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(50)))), ((int)(((byte)(100)))));
+            this.txtLocation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtLocation.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtLocation.ForeColor = System.Drawing.Color.White;
+            this.txtLocation.Location = new System.Drawing.Point(150, 40);
+            this.txtLocation.Name = "txtLocation";
+            this.txtLocation.Size = new System.Drawing.Size(350, 29);
+            this.txtLocation.TabIndex = 1;
+            // 
+            // cmbCategory
+            // 
+            this.cmbCategory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(50)))), ((int)(((byte)(100)))));
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbCategory.Items.AddRange(new string[] { "Road Damage", "Waste Management", "Water Supply", "Electricity", "Other" });
-
-            // --- lblDescription ---
-            this.lblDescription.Text = "Description:";
-            this.lblDescription.Top = 120;
-            this.lblDescription.Left = 30;
-            this.lblDescription.ForeColor = accentGold;
-            this.lblDescription.Font = labelFont;
-            this.lblDescription.AutoSize = true;
-
-            // --- rtbDescription ---
-            this.rtbDescription.Top = 150;
-            this.rtbDescription.Left = 150;
-            this.rtbDescription.Width = 350;
-            this.rtbDescription.Height = 150;
-            this.rtbDescription.BackColor = controlBackColor;
-            this.rtbDescription.ForeColor = lightTextColor;
-            this.rtbDescription.Font = inputFont;
+            this.cmbCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cmbCategory.ForeColor = System.Drawing.Color.White;
+            this.cmbCategory.Items.AddRange(new object[] {
+            "Road Damage",
+            "Waste Management",
+            "Water Supply",
+            "Electricity",
+            "Other"});
+            this.cmbCategory.Location = new System.Drawing.Point(150, 80);
+            this.cmbCategory.Name = "cmbCategory";
+            this.cmbCategory.Size = new System.Drawing.Size(350, 29);
+            this.cmbCategory.TabIndex = 3;
+            // 
+            // rtbDescription
+            // 
+            this.rtbDescription.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(50)))), ((int)(((byte)(100)))));
             this.rtbDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-
-            // --- btnAttach ---
-            this.btnAttach.Text = "Attach Media";
-            this.btnAttach.Top = 320;
-            this.btnAttach.Left = 150;
-            this.btnAttach.Width = 165;
-            this.btnAttach.Height = 40;
+            this.rtbDescription.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.rtbDescription.ForeColor = System.Drawing.Color.White;
+            this.rtbDescription.Location = new System.Drawing.Point(150, 150);
+            this.rtbDescription.Name = "rtbDescription";
+            this.rtbDescription.Size = new System.Drawing.Size(350, 150);
+            this.rtbDescription.TabIndex = 5;
+            this.rtbDescription.Text = "";
+            // 
+            // btnAttach
+            // 
+            this.btnAttach.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(50)))), ((int)(((byte)(100)))));
+            this.btnAttach.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
             this.btnAttach.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAttach.BackColor = controlBackColor;
-            this.btnAttach.ForeColor = lightTextColor;
-            this.btnAttach.Font = buttonFont;
-            this.btnAttach.FlatAppearance.BorderColor = accentGold;
-            this.btnAttach.FlatAppearance.BorderSize = 1;
+            this.btnAttach.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnAttach.ForeColor = System.Drawing.Color.White;
+            this.btnAttach.Location = new System.Drawing.Point(150, 320);
+            this.btnAttach.Name = "btnAttach";
+            this.btnAttach.Size = new System.Drawing.Size(165, 40);
+            this.btnAttach.TabIndex = 6;
+            this.btnAttach.Text = "Attach Media";
+            this.btnAttach.UseVisualStyleBackColor = false;
             this.btnAttach.Click += new System.EventHandler(this.btnAttach_Click);
-
-            // --- btnSubmit ---
-            this.btnSubmit.Text = "Submit Issue";
-            this.btnSubmit.Top = 380;
-            this.btnSubmit.Left = 150;
-            this.btnSubmit.Width = 165;
-            this.btnSubmit.Height = 40;
-            this.btnSubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSubmit.BackColor = accentGold;
-            this.btnSubmit.ForeColor = primaryBlue;
-            this.btnSubmit.Font = buttonFont;
+            // 
+            // btnSubmit
+            // 
+            this.btnSubmit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
             this.btnSubmit.FlatAppearance.BorderSize = 0;
+            this.btnSubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSubmit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnSubmit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(60)))));
+            this.btnSubmit.Location = new System.Drawing.Point(150, 380);
+            this.btnSubmit.Name = "btnSubmit";
+            this.btnSubmit.Size = new System.Drawing.Size(165, 40);
+            this.btnSubmit.TabIndex = 7;
+            this.btnSubmit.Text = "Submit Issue";
+            this.btnSubmit.UseVisualStyleBackColor = false;
             this.btnSubmit.Click += new System.EventHandler(this.btnSubmit_Click);
-
-            // --- btnBack ---
-            this.btnBack.Text = "Back";
-            this.btnBack.Top = 380;
-            this.btnBack.Left = 335;
-            this.btnBack.Width = 165;
-            this.btnBack.Height = 40;
+            // 
+            // btnBack
+            // 
+            this.btnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(50)))), ((int)(((byte)(100)))));
+            this.btnBack.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBack.BackColor = controlBackColor;
-            this.btnBack.ForeColor = lightTextColor;
-            this.btnBack.Font = buttonFont;
-            this.btnBack.FlatAppearance.BorderColor = accentGold;
-            this.btnBack.FlatAppearance.BorderSize = 1;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnBack.ForeColor = System.Drawing.Color.White;
+            this.btnBack.Location = new System.Drawing.Point(335, 380);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(165, 40);
+            this.btnBack.TabIndex = 8;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBackToMenu_Click);
-
-            // --- lblStatus ---
-            this.lblStatus.Text = "";
-            this.lblStatus.Top = 450;
-            this.lblStatus.Left = 150;
-            this.lblStatus.Width = 350;
-            this.lblStatus.ForeColor = lightTextColor;
-            this.lblStatus.Font = inputFont;
-
-            // Add controls to form
-            this.Controls.AddRange(new System.Windows.Forms.Control[] {
-                this.lblLocation, this.txtLocation,
-                this.lblCategory, this.cmbCategory,
-                this.lblDescription, this.rtbDescription,
-                this.btnAttach, this.btnSubmit, this.btnBack,
-                this.lblStatus
-            });
-
+            // 
+            // lblStatus
+            // 
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblStatus.ForeColor = System.Drawing.Color.White;
+            this.lblStatus.Location = new System.Drawing.Point(150, 450);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(350, 23);
+            this.lblStatus.TabIndex = 9;
+            // 
+            // ReportIssueForm
+            // 
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(30)))), ((int)(((byte)(60)))));
+            this.ClientSize = new System.Drawing.Size(532, 553);
+            this.Controls.Add(this.lblLocation);
+            this.Controls.Add(this.txtLocation);
+            this.Controls.Add(this.lblCategory);
+            this.Controls.Add(this.cmbCategory);
+            this.Controls.Add(this.lblDescription);
+            this.Controls.Add(this.rtbDescription);
+            this.Controls.Add(this.btnAttach);
+            this.Controls.Add(this.btnSubmit);
+            this.Controls.Add(this.btnBack);
+            this.Controls.Add(this.lblStatus);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Name = "ReportIssueForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Report an Issue";
+            this.Load += new System.EventHandler(this.ReportIssueForm_Load_1);
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }

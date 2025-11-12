@@ -6,6 +6,7 @@ namespace MunicipalServicesApp.DataStructures
     {
         public class Node
         {
+
             public T Data;
             public Node Left;
             public Node Right;
@@ -22,10 +23,12 @@ namespace MunicipalServicesApp.DataStructures
 
         private int Height(Node node) => node?.Height ?? 0;
 
+
         private int GetBalance(Node node) => node == null ? 0 : Height(node.Left) - Height(node.Right);
 
         private Node RotateRight(Node y)
         {
+
             var x = y.Left;
             var T2 = x.Right;
             x.Right = y;

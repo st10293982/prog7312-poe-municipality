@@ -2,6 +2,7 @@
 
 namespace MunicipalServicesApp.DataStructures
 {
+
     public class GraphTraversal
     {
         public static List<string> BFS(Graph graph, string start)

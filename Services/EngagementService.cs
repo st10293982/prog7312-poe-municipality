@@ -29,4 +29,5 @@ namespace MunicipalServicesApp.Services
                 return $"Amazing! Over {count} reports logged. Together we improve the city! 🎉";
         }
     }
+
 }

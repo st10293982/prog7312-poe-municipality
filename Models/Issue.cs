@@ -7,6 +7,7 @@ namespace MunicipalServicesApp.Models
         public Guid Id { get; set; } = Guid.NewGuid();
         public DateTime DateReported { get; set; } = DateTime.Now;
 
+
         // Location broken into fields
         public string Province { get; set; }
         public string City { get; set; }
@@ -26,13 +27,15 @@ namespace MunicipalServicesApp.Models
         public string FullLocation => $"{Province}, {City}, {Area}";
 
         // ============================================================
+
         // NEW PROPERTY ADDED FOR PART 3 INTEGRATION
+
         // ============================================================
 
-        /// <summary>
+
         /// Alias for DateReported - used by Service Request Status feature.
         /// Points to the same value as DateReported for compatibility.
-        /// </summary>
+        /// 
         public DateTime SubmittedDate
         {
             get => DateReported;

@@ -1,4 +1,5 @@
-﻿using MunicipalServicesApp.Models;
+﻿
+using MunicipalServicesApp.Models;
 using MunicipalServicesApp.Services;
 using System;
 using System.Drawing;
@@ -10,33 +11,77 @@ namespace MunicipalServicesApp
 {
     public partial class ReportIssueForm : Form
     {
-        private string CurrentUserId = "Okuhle";
+        private string CurrentUserId = "Cebolenkosi Nyawo";
         private IssueLinkedList issueList;
         private string attachedFilePath = "";
+
+        // --- Theme Colors ---
+        private readonly Color PrimaryWhite = Color.White;
+        private readonly Color AccentGreen = ColorTranslator.FromHtml("#2ecc71"); // modern green
+        private readonly Color LightBackground = ColorTranslator.FromHtml("#3e8ede");
+        private readonly Color ErrorRed = Color.FromArgb(220, 53, 69);
 
         public ReportIssueForm()
         {
             InitializeComponent();
             this.Load += ReportIssueForm_Load;
+
+            // Apply theme on form load
+            this.BackColor = LightBackground;
+            this.ForeColor = PrimaryWhite;
         }
 
         private void ReportIssueForm_Load(object sender, EventArgs e)
         {
             // Load issues from storage
             issueList = IssueStorage.Load();
+
+            // Apply consistent button and label styles
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            // Buttons
+            foreach (Control control in this.Controls)
+            {
+                if (control is Button btn)
+                {
+                    btn.BackColor = LightBackground;
+                    btn.ForeColor = Color.White;
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.FlatAppearance.BorderColor = AccentGreen;
+                    btn.FlatAppearance.BorderSize = 1;
+                    btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                }
+                else if (control is Label lbl)
+                {
+                    lbl.ForeColor = PrimaryWhite;
+                }
+            }
+
+            // Textboxes and richtextboxes
+            txtLocation.BackColor = Color.White;
+            txtLocation.ForeColor = Color.Black;
+            rtbDescription.BackColor = Color.White;
+            rtbDescription.ForeColor = Color.Black;
+            cmbCategory.BackColor = Color.White;
+            cmbCategory.ForeColor = Color.Black;
         }
 
         private void btnAttach_Click(object sender, EventArgs e)
         {
-            OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "Media Files|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.mov;*.mp4|All files (*.*)|*.*";
-            dialog.Multiselect = false;
+            OpenFileDialog dialog = new OpenFileDialog
+            {
+                Filter = "Media Files|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.mov;*.mp4|All files (*.*)|*.*",
+                Multiselect = false
+            };
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
                 attachedFilePath = dialog.FileName;
                 lblStatus.Text = "File Attached: " + Path.GetFileName(attachedFilePath);
-                lblStatus.ForeColor = System.Drawing.Color.SkyBlue;
+                lblStatus.ForeColor = AccentGreen;
             }
         }
 
@@ -45,32 +90,23 @@ namespace MunicipalServicesApp
             // --- Input Validation ---
             if (string.IsNullOrWhiteSpace(txtLocation.Text))
             {
-                lblStatus.Text = "Location is a required field.";
-                lblStatus.ForeColor = System.Drawing.Color.OrangeRed;
-                MessageBox.Show(lblStatus.Text, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtLocation.Focus();
+                ShowValidationError("Please input Location.", txtLocation);
                 return;
             }
 
             if (cmbCategory.SelectedIndex == -1)
             {
-                lblStatus.Text = "Category is a required field.";
-                lblStatus.ForeColor = System.Drawing.Color.OrangeRed;
-                MessageBox.Show(lblStatus.Text, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cmbCategory.Focus();
+                ShowValidationError("Please input Category.", cmbCategory);
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(rtbDescription.Text))
             {
-                lblStatus.Text = "Description is a required field.";
-                lblStatus.ForeColor = System.Drawing.Color.OrangeRed;
-                MessageBox.Show(lblStatus.Text, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                rtbDescription.Focus();
+                ShowValidationError("Please input Description.", rtbDescription);
                 return;
             }
 
-            // Create new issue
+            // --- Create new issue ---
             var issue = new Issue
             {
                 Province = "Not Specified",
@@ -81,29 +117,36 @@ namespace MunicipalServicesApp
                 UserId = CurrentUserId
             };
 
-            // Handle attachment if provided
+            // --- Handle attachment if provided ---
             if (!string.IsNullOrEmpty(attachedFilePath))
             {
                 string copiedFile = IssueStorage.CopyMediaFile(attachedFilePath);
                 issue.AttachedFiles = new string[] { copiedFile };
             }
 
-            // Add to linked list and save
+            // --- Add to linked list and save ---
             issueList.Add(issue);
             IssueStorage.Save(issueList);
 
-            string successMessage = $"Issue reported successfully! Report Number: {issue.Id}";
+            string successMessage = $"✅ Issue reported successfully! Report ID Number: {issue.Id}";
             lblStatus.Text = successMessage;
-            lblStatus.ForeColor = System.Drawing.Color.LightGreen;
+            lblStatus.ForeColor = AccentGreen;
             MessageBox.Show(successMessage, "Submission Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            // Clear the form for the next report
+            // --- Clear form ---
             txtLocation.Clear();
             cmbCategory.SelectedIndex = -1;
-            cmbCategory.Text = "";
             rtbDescription.Clear();
             attachedFilePath = "";
             lblStatus.Text = "";
+        }
+
+        private void ShowValidationError(string message, Control control)
+        {
+            lblStatus.Text = message;
+            lblStatus.ForeColor = ErrorRed;
+            MessageBox.Show(message, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            control.Focus();
         }
 
         private void btnBackToMenu_Click(object sender, EventArgs e)
@@ -111,6 +154,11 @@ namespace MunicipalServicesApp
             this.Hide();
             MainForm mainForm = new MainForm();
             mainForm.Show();
+        }
+   
+     private void ReportIssueForm_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

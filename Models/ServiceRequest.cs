@@ -1,14 +1,15 @@
 ﻿// ============================================================
+
 // ServiceRequest.cs - Model for Service Requests
+
 // ============================================================
 using System;
 
 namespace MunicipalServicesApp.Models
 {
-    /// <summary>
     /// Represents a service request with tracking information
     /// Implements IComparable for use in BST, AVL, and Heap structures
-    /// </summary>
+ 
     public class ServiceRequest : IComparable<ServiceRequest>
     {
         public int Id { get; set; }
@@ -18,9 +19,8 @@ namespace MunicipalServicesApp.Models
         public DateTime SubmittedDate { get; set; }
         public int Priority { get; set; }
 
-        /// <summary>
         /// Constructor for creating a service request
-        /// </summary>
+
         public ServiceRequest(int id, string residentName, string description, string status)
         {
             Id = id;
@@ -31,10 +31,9 @@ namespace MunicipalServicesApp.Models
             Priority = CalculatePriority(status);
         }
 
-        /// <summary>
         /// Calculate priority based on status for heap operations
         /// Lower numbers = higher priority
-        /// </summary>
+
         private int CalculatePriority(string status)
         {
             switch (status?.ToLower())
@@ -50,18 +49,18 @@ namespace MunicipalServicesApp.Models
             }
         }
 
-        /// <summary>
+
         /// Compare by ID for BST and AVL tree operations
-        /// </summary>
+
         public int CompareTo(ServiceRequest other)
         {
             if (other == null) return 1;
             return this.Id.CompareTo(other.Id);
         }
 
-        /// <summary>
+
         /// Compare by priority for heap operations
-        /// </summary>
+
         public int CompareByPriority(ServiceRequest other)
         {
             if (other == null) return 1;

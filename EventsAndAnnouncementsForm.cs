@@ -11,6 +11,7 @@ namespace MunicipalServicesApp
     public partial class EventsAndAnnouncementsForm : Form
     {
         // Data structures
+
         private CustomSortedDictionary<string, Event> eventsByDate;
         private CustomDictionary<string, Event> eventsById;
         private CustomDictionary<string, Announcement> announcementsById;
@@ -23,6 +24,7 @@ namespace MunicipalServicesApp
         private RecommendationEngine recommendationEngine;
 
         // UI Components
+
         private Panel mainPanel;
         private TabControl tabControl;
         private Button btnBack;
@@ -30,6 +32,7 @@ namespace MunicipalServicesApp
         private DataGridView dgvAnnouncements;
 
         // Refined Blue Color Palette
+
         private static readonly Color PrimaryBlue = Color.FromArgb(13, 71, 161);
         private static readonly Color SecondaryBlue = Color.FromArgb(25, 118, 210);
         private static readonly Color LightBlue = Color.FromArgb(66, 165, 245);
@@ -68,15 +71,36 @@ namespace MunicipalServicesApp
         private void LoadSampleData()
         {
             var events = new[]
-            {
-                new Event("E001", "Community Clean-Up Day", "Community", new DateTime(2025, 11, 20), "City Park", "Join us for a day of community service and environmental care", "", 2),
-                new Event("E002", "Municipal Budget Meeting", "Government", new DateTime(2025, 11, 25), "City Hall", "Annual budget review and public input session", "", 3),
-                new Event("E003", "Free Health Screening", "Health", new DateTime(2025, 11, 22), "Community Center", "Free health checks for all residents", "", 2),
-                new Event("E004", "Youth Sports Tournament", "Sports", new DateTime(2025, 12, 5), "Sports Complex", "Annual youth soccer tournament", "", 1),
-                new Event("E005", "Arts & Culture Festival", "Culture", new DateTime(2025, 12, 12), "Town Square", "Celebrate local artists and performers", "", 3),
-                new Event("E006", "Job Fair", "Employment", new DateTime(2025, 11, 28), "Convention Center", "Meet local employers and explore opportunities", "", 2),
-                new Event("E007", "Public Safety Workshop", "Safety", new DateTime(2025, 12, 3), "Police Station", "Community safety and crime prevention tips", "", 2)
-            };
+{
+    new Event("E008", "Tree Planting Drive", "Environment", new DateTime(2025, 11, 23), "Greenfield Park",
+        "Join fellow residents and volunteers as we plant 200 new trees to beautify our neighborhood and promote sustainability.",
+        "", 2),
+
+    new Event("E009", "Local Business Expo", "Business", new DateTime(2025, 11, 29), "Community Hall",
+        "A showcase of local entrepreneurs and small businesses. Network, learn, and support your local economy.",
+        "", 3),
+
+    new Event("E010", "Senior Citizens Wellness Day", "Health", new DateTime(2025, 12, 2), "Gugulethu Civic Center",
+        "Free wellness checks, gentle exercise classes, and health talks designed for senior citizens.",
+        "", 1),
+
+    new Event("E011", "Holiday Lights Ceremony", "Culture", new DateTime(2025, 12, 10), "Town Square",
+        "Celebrate the start of the festive season with music, food, and the official lighting of the city’s decorations.",
+        "", 3),
+
+    new Event("E012", "Youth Coding Bootcamp", "Education", new DateTime(2025, 11, 26), "Library Innovation Hub",
+        "A one-day introduction to coding and robotics for learners aged 13–18. No experience needed.",
+        "", 2),
+
+    new Event("E013", "Public Transport Feedback Forum", "Government", new DateTime(2025, 12, 4), "City Hall",
+        "Community members are invited to share feedback and suggestions on improving local bus and taxi services.",
+        "", 2),
+
+    new Event("E014", "Fire Safety Demonstration", "Safety", new DateTime(2025, 11, 27), "Fire Department Grounds",
+        "Learn essential home fire safety tips and witness live demonstrations by the municipal fire team.",
+        "", 1)
+};
+
 
             foreach (var evt in events)
             {
@@ -93,15 +117,36 @@ namespace MunicipalServicesApp
             }
 
             var announcements = new[]
-            {
-                new Announcement("A001", "Emergency Power Outage Scheduled", "Scheduled maintenance in Zone 5 will cause power interruption from 2AM to 6AM on November 15th. Please prepare accordingly.", new DateTime(2025, 11, 15), 3),
-                new Announcement("A002", "Water Quality Notice", "Recent tests show water quality is excellent. Annual water quality report available at City Hall.", new DateTime(2025, 11, 10), 1),
-                new Announcement("A003", "New Recycling Program Launch", "Starting December 1st, we're introducing expanded recycling. Blue bins will be distributed to all households.", new DateTime(2025, 12, 1), 2),
-                new Announcement("A004", "Road Closure - Main Street", "Main Street will be closed for resurfacing November 18-22. Please use alternate routes. Expect delays.", new DateTime(2025, 11, 18), 3),
-                new Announcement("A005", "Library Extended Hours", "Public library now open until 9PM on weekdays and 6PM on weekends. More time for community learning!", new DateTime(2025, 11, 5), 1),
-                new Announcement("A006", "Property Tax Deadline Approaching", "Property tax payments are due by November 30th. Pay online or at City Hall. Late fees apply after deadline.", new DateTime(2025, 11, 30), 3),
-                new Announcement("A007", "New Bus Route Added", "Route 47 now services the Industrial Park area. Weekday service from 6AM to 8PM. Full schedule at transit center.", new DateTime(2025, 11, 8), 2)
-            };
+  {
+    new Announcement("A008", "Water Supply Interruption Alert",
+        "Due to pipeline maintenance in the Gugulethu area, water will be temporarily unavailable from 9AM to 3PM on November 20th. Please store sufficient water in advance.",
+        new DateTime(2025, 11, 20), 3),
+
+    new Announcement("A009", "Free Wi-Fi Hotspots Expanded",
+        "The municipality has added 15 new free public Wi-Fi hotspots in schools and community centers. Visit our website for locations.",
+        new DateTime(2025, 11, 25), 1),
+
+    new Announcement("A010", "Community Safety Awareness Week",
+        "Join SAPS and the Fire Department from December 2–6 for community safety workshops at various halls around the city.",
+        new DateTime(2025, 12, 2), 2),
+
+    new Announcement("A011", "Load Management Schedule Update",
+        "Eskom has released an updated load shedding schedule effective November 18th. Check your area’s schedule on the municipal app.",
+        new DateTime(2025, 11, 18), 3),
+
+    new Announcement("A012", "Public Transport Fare Adjustment",
+        "Taxi and bus fares will increase by 5% starting December 1st due to rising fuel costs. Full fare details will be published on the municipal website.",
+        new DateTime(2025, 12, 1), 3),
+
+    new Announcement("A013", "Community Park Upgrade",
+        "Construction has begun on the new play area and lighting system at Langa Community Park. Expected completion: February 2026.",
+        new DateTime(2025, 11, 12), 2),
+
+    new Announcement("A014", "Scholarship Applications Open",
+        "Applications for the 2026 Municipal Youth Scholarship Program are now open. Deadline: December 15th. Apply online or at the Youth Office.",
+        new DateTime(2025, 11, 15), 1)
+};
+
 
             foreach (var ann in announcements)
             {
@@ -111,7 +156,7 @@ namespace MunicipalServicesApp
 
         private void BuildUI()
         {
-            this.Text = "Local Events & Announcements";
+            this.Text = "Municipality Events & Announcements";
             this.Size = new Size(1400, 850);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = WhiteSmoke;
@@ -222,7 +267,7 @@ namespace MunicipalServicesApp
 
             Label lblTitle = new Label
             {
-                Text = "LOCAL EVENTS & ANNOUNCEMENTS",
+                Text = "Municipality EVENTS & ANNOUNCEMENTS",
                 Font = new Font("Segoe UI", 18, FontStyle.Bold),
                 ForeColor = Color.White,
                 BackColor = Color.Transparent,
@@ -311,8 +356,9 @@ namespace MunicipalServicesApp
             if (dgvEvents.Columns.Count > 0)
             {
                 dgvEvents.Columns["Title"].Width = 280;
-                dgvEvents.Columns["Category"].Width = 140;
                 dgvEvents.Columns["Date"].Width = 140;
+                dgvEvents.Columns["Category"].Width = 140;
+                
                 dgvEvents.Columns["Location"].Width = 200;
                 dgvEvents.Columns["Description"].Width = 420;
                 dgvEvents.Columns["Priority"].Width = 100;
@@ -796,7 +842,7 @@ namespace MunicipalServicesApp
 
             Label lblFooter = new Label
             {
-                Text = "📞 0800-123-456  |  ✉️ events@municipality.gov.za  |  © 2025 Municipal Services",
+                Text = "📞 031-987-6542 |  ✉️ municipalityevents@municipality.gov.za  |  © 2025 Municipal Services",
                 ForeColor = Color.FromArgb(200, 220, 240),
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,

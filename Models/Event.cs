@@ -11,7 +11,7 @@ namespace MunicipalServicesApp.Models
         public string Location { get; set; }
         public string Description { get; set; }
         public string ImagePath { get; set; }
-        public int Priority { get; set; } // For priority queue
+        public int Priority { get; set; } 
 
         public Event(string eventId, string title, string category, DateTime date,
                      string location, string description, string imagePath = "", int priority = 0)

@@ -13,6 +13,7 @@ namespace MunicipalServicesApp.DataStructures
             _items = new List<T>();
         }
 
+
         public void Enqueue(T item)
         {
             _items.Add(item);

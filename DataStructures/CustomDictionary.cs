@@ -2,6 +2,7 @@
 
 namespace MunicipalServicesApp.DataStructures
 {
+
     public class CustomDictionary<TKey, TValue>
     {
         private Dictionary<TKey, TValue> _dict = new Dictionary<TKey, TValue>();
