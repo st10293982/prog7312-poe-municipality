@@ -1,32 +1,20 @@
 <?xml version="1.0"?>
 <ArrayOfIssue xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Issue>
-    <Id>7ce847a3-8071-4e90-8b4c-5d91f92018a2</Id>
-    <DateReported>2025-11-12T18:16:10.213319+02:00</DateReported>
+    <Id>e3bda5a0-4ba2-4c29-a16f-84164b571f44</Id>
+    <DateReported>2025-11-12T21:09:20.8389292+02:00</DateReported>
     <Province>Not Specified</Province>
     <City>Not Specified</City>
-    <Area>Summerset Park</Area>
+    <Area>Camps Bay</Area>
     <Category>Road Damage</Category>
-    <Description>There is a massive pothole on the road</Description>
+    <Description>There is a Big Pot Hole</Description>
     <AttachedFiles />
     <UserId>Cebolenkosi Nyawo</UserId>
-    <SubmittedDate>2025-11-12T18:16:10.213319+02:00</SubmittedDate>
+    <SubmittedDate>2025-11-12T21:09:20.8389292+02:00</SubmittedDate>
   </Issue>
   <Issue>
-    <Id>0599a9de-7ed7-4db0-86e8-2b90f9455e91</Id>
-    <DateReported>2025-11-12T18:17:50.250744+02:00</DateReported>
-    <Province>Not Specified</Province>
-    <City>Not Specified</City>
-    <Area>V&amp;A Waterfront</Area>
-    <Category>Water Supply</Category>
-    <Description>There is NO WATER, AT THE WATER FRONT!!!!!!, i would take a photo of it but its not here is it mate??</Description>
-    <AttachedFiles />
-    <UserId>Cebolenkosi Nyawo</UserId>
-    <SubmittedDate>2025-11-12T18:17:50.250744+02:00</SubmittedDate>
-  </Issue>
-  <Issue>
-    <Id>19e0450c-4e70-4ec4-9ee1-14077ba949d4</Id>
-    <DateReported>2025-11-12T18:19:15.386349+02:00</DateReported>
+    <Id>e27630d5-dc80-4b20-aba8-f3c13ff62710</Id>
+    <DateReported>2025-11-12T21:09:41.6543533+02:00</DateReported>
     <Province>Not Specified</Province>
     <City>Not Specified</City>
     <Area>Table Mountain</Area>
@@ -34,30 +22,30 @@
     <Description>There is literally no road</Description>
     <AttachedFiles />
     <UserId>Cebolenkosi Nyawo</UserId>
-    <SubmittedDate>2025-11-12T18:19:15.386349+02:00</SubmittedDate>
+    <SubmittedDate>2025-11-12T21:09:41.6543533+02:00</SubmittedDate>
   </Issue>
   <Issue>
-    <Id>7d8c897e-908c-444b-93aa-8eea89eecfd9</Id>
-    <DateReported>2025-11-12T18:20:18.4414541+02:00</DateReported>
+    <Id>6744bd7a-d85f-475c-8206-ad5867c50110</Id>
+    <DateReported>2025-11-12T21:10:11.5378373+02:00</DateReported>
     <Province>Not Specified</Province>
     <City>Not Specified</City>
-    <Area>Kirstenbosch National Botanic Garden </Area>
-    <Category>Waste Management</Category>
-    <Description>There is trash on in the pond</Description>
+    <Area>V&amp;A WaterFront</Area>
+    <Category>Water Supply</Category>
+    <Description>There is no WATER!!! IN THE WATER FRONT!!!!!</Description>
     <AttachedFiles />
     <UserId>Cebolenkosi Nyawo</UserId>
-    <SubmittedDate>2025-11-12T18:20:18.4414541+02:00</SubmittedDate>
+    <SubmittedDate>2025-11-12T21:10:11.5378373+02:00</SubmittedDate>
   </Issue>
   <Issue>
-    <Id>6795b726-5195-4e44-b881-ca92163db4d0</Id>
-    <DateReported>2025-11-12T18:21:22.9720971+02:00</DateReported>
+    <Id>fc3b9277-1342-42e8-8aa4-6b4a4f9486e8</Id>
+    <DateReported>2025-11-12T21:10:49.5236689+02:00</DateReported>
     <Province>Not Specified</Province>
     <City>Not Specified</City>
     <Area>Robben Island</Area>
     <Category>Electricity</Category>
-    <Description>There is no eletricity, this place is like a PRISON!!</Description>
+    <Description>there is no electricity, this feels like prison</Description>
     <AttachedFiles />
     <UserId>Cebolenkosi Nyawo</UserId>
-    <SubmittedDate>2025-11-12T18:21:22.9720971+02:00</SubmittedDate>
+    <SubmittedDate>2025-11-12T21:10:49.5236689+02:00</SubmittedDate>
   </Issue>
 </ArrayOfIssue>
